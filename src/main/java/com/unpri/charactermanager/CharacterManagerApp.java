@@ -1,20 +1,40 @@
 package com.unpri.charactermanager;
 
+import java.io.IOException;
+import com.unpri.charactermanager.model.Character;
+import com.unpri.charactermanager.model.CharacterManager;
+import com.unpri.charactermanager.model.CharacterType;
+import com.unpri.charactermanager.view.CharacterController;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-/** Titik masuk Character Manager v0.7 (versi uji: hanya jendela kosong). */
 public class CharacterManagerApp extends Application {
 
     @Override
-    public void start(Stage stage) {
-        Label hello = new Label("JavaFX menyala!");
-        Scene scene = new Scene(new StackPane(hello), 480, 320);
+    public void start(Stage stage) throws IOException {
+        // 1. Siapkan MODEL dengan data awal
+        CharacterManager manager = new CharacterManager();
+        manager.addCharacter(new Character("Arjuna", CharacterType.WARRIOR, 5, 100, 25));
+        manager.addCharacter(new Character("Merlin", CharacterType.MAGE, 3, 80, 19));
+        manager.addCharacter(new Character("Athena", CharacterType.ARCHER, 4, 90, 22));
+
+        // 2. Muat VIEW dari FXML
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                "/com/unpri/charactermanager/view/CharacterView.fxml"));
+        Parent root = loader.load();
+
+        // 3. Hubungkan CONTROLLER dengan MODEL
+        CharacterController controller = loader.getController();
+        controller.setManager(manager);
+
+        // 4. Tampilkan
         stage.setTitle("Character Manager v0.7");
-        stage.setScene(scene);
+        stage.setScene(new Scene(root));
+        stage.setMinWidth(640);
+        stage.setMinHeight(400);
         stage.show();
     }
 
