@@ -26,7 +26,8 @@
             <Label text="Level:"/>
             <Spinner fx:id="levelSpinner" editable="true" maxWidth="Infinity"/>
             <Label fx:id="messageLabel" text=" "/>
-            <Button text="Simpan" maxWidth="Infinity" onAction="#handleSave"/>
+            <Button fx:id="saveButton" text="Simpan" maxWidth="Infinity" onAction="#handleSave"/>
+            <Button fx:id="resetButton" text="Reset" maxWidth="Infinity" onAction="#handleReset"/>
         </VBox>
     </left>
     <center>
@@ -37,9 +38,11 @@
         </ScrollPane>
     </center>
     <bottom>
-        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #dfe6e9;">
+        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #dfe6e9;">
             <padding><Insets top="6" right="16" bottom="6" left="16"/></padding>
             <Label fx:id="statusLabel" text=" "/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="averageLabel" text=" "/>
         </HBox>
     </bottom>
 </BorderPane>
