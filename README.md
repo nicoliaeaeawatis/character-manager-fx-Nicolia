@@ -73,4 +73,4 @@ Sprint #8 berhasil menambahkan interaksi pengguna pada aplikasi Character Manage
 | filterCombo | ActionEvent | handleFilter() | Menyaring karakter berdasarkan role |
 ### G. Link Google Docs
 
-[Analisis JavaFX Event Handling – TP19](https://docs.google.com/document/d/1QQreYHwP6KDyfEjtgHVM9fNqre6bFP7ykYDI8GXS77A/edit?usp=sharing)
+[Analisis JavaFX Event Handling – TP19]https://docs.google.com/document/d/1QQreYHwP6KDyfEjtgHVM9fNqre6bFP7ykYDI8GXS77A/edit?usp=sharing
