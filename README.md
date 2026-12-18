@@ -1,24 +1,47 @@
-# Character Manager v0.7 (JavaFX)
+## TP19 – Sprint #8: JavaFX Event Handling
 
-Migrasi tampilan dari Swing (v0.6) ke JavaFX. Package `model` tidak diubah.
+### A. Fitur yang Diimplementasikan
 
-## Cara menjalankan
+Pada Sprint #8, Character Manager dikembangkan dengan menambahkan interaksi pengguna menggunakan JavaFX Event Handling.
 
-    mvn javafx:run
+Fitur yang ditambahkan:
 
-## Matriks uji input
+1. **Name Counter:** Menampilkan jumlah karakter yang diketik dengan batas maksimal 20 karakter.
+2. **Save Button Validation:** Tombol Simpan otomatis nonaktif ketika kolom nama kosong.
+3. **Card Hover:** Warna kartu berubah ketika kursor diarahkan ke kartu.
+4. **Card Selection:** Pengguna dapat memilih kartu karakter dan melihat informasi karakter yang dipilih.
+5. **Double Click:** Klik dua kali kartu akan memasukkan nama karakter ke kolom input.
+6. **Delete Character:** Menghapus karakter yang sedang dipilih.
+7. **ESC Reset:** Menekan tombol ESC akan mengosongkan form.
+8. **Role Filter:** Menampilkan karakter berdasarkan role yang dipilih.
 
-| # | Input | Hasil yang diharapkan | Hasil nyata | Lapisan yang menangkap |
-|---|---|---|---|---|
-| 1 | Nama kosong, klik Simpan | Nama karakter wajib diisi. | | View (validateName) |
-| 2 | Nama `Arjun@` | Nama hanya boleh berisi huruf, angka, dan spasi. | | View |
-| 3 | Nama `arjuna` (Arjuna sudah ada) | Nama karakter sudah digunakan. | | Model (isNameTaken) lewat View |
-| 4 | Nama `Ga  ndalf` (dua spasi) | Nama tidak boleh memiliki dua spasi berurutan. | | View |
-| 5 | Nama `Gandalf`, level `abc` | Level harus berupa angka antara 1 sampai 99. | | View (NumberFormatException) |
-| 6 | Nama `Gandalf`, level `0` | Level harus berada di antara 1 sampai 99. | | Model (IllegalArgumentException) |
-| 7 | Nama `Gandalf`, level `100` | Level harus berada di antara 1 sampai 99. | | Model |
-| 8 | Nama `Gandalf`, MAGE, level `70` | Karakter MAGE tidak boleh memiliki level di atas 60. | | Model |
-| 9 | Nama `Gandalf`, MAGE, level `10` | Karakter berhasil ditambahkan!, kartu baru, penghitung 4 | | Lolos semua lapisan |
-| 10 | Enter di kolom nama (nama valid) | Sama seperti klik Simpan | | FXML onAction |
-| 11 | Nama `Al` (kasus buatan 1) | Diterima, karena v0.6 tidak punya batas minimum | | Tidak ditolak |
-| 12 | Nama `Arjuna99` (kasus buatan 2) | Diterima, karena angka boleh | | Tidak ditolak |
+### B. Hasil Pengujian Fitur
+
+| No. | Fitur | Hasil |
+|---|---|---|
+| 1 | Name Counter | Berhasil |
+| 2 | Save Button Validation | Berhasil |
+| 3 | Card Hover | Berhasil |
+| 4 | Card Selection | Berhasil |
+| 5 | Double Click | Berhasil |
+| 6 | Delete Character | Berhasil |
+| 7 | ESC Reset | Berhasil |
+| 8 | Role Filter | Berhasil |
+
+### C. Regression Testing
+
+Pengujian dilakukan untuk memastikan fitur sebelumnya tetap berjalan setelah penambahan fitur Sprint #8.
+
+Hasil pengujian menunjukkan aplikasi berhasil dijalankan dan fitur utama pengelolaan karakter tetap berfungsi.
+
+### D. Screenshot Pengujian
+
+Screenshot yang akan dilampirkan:
+1. Name Counter aktif.![alt text](image-3.png)
+2. Card Hover.![alt text](image-2.png)
+3. Card Selection dan status karakter.![alt text](image-1.png)
+4. Role Filter dengan jumlah karakter yang sesuai.![alt text](image.png)
+
+### E. Kesimpulan
+
+Sprint #8 berhasil menambahkan interaksi pengguna pada aplikasi Character Manager menggunakan JavaFX Event Handling. Fitur pemilihan karakter, penghapusan, filter, dan validasi input telah diuji dan berjalan sesuai hasil yang diharapkan.
