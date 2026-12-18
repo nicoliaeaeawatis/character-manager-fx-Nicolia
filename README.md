@@ -71,6 +71,23 @@ Sprint #8 berhasil menambahkan interaksi pengguna pada aplikasi Character Manage
 | Tombol Delete | ActionEvent | Handler Delete | Menghapus karakter terpilih |
 | nameField | KeyEvent ESCAPE | handleNameKey() | Mengosongkan form |
 | filterCombo | ActionEvent | handleFilter() | Menyaring karakter berdasarkan role |
-### G. Link Google Docs
 
-[Analisis JavaFX Event Handling – TP19]https://docs.google.com/document/d/1QQreYHwP6KDyfEjtgHVM9fNqre6bFP7ykYDI8GXS77A/edit?usp=sharing
+### G.Perilaku Tambahan Buatan Sendiri: Reset Form dengan Tombol ESC
+
+Saya menambahkan fitur reset form menggunakan tombol ESC agar pengguna dapat mengosongkan input nama dengan lebih mudah.
+
+**Alur Event:**
+1. Pengguna menekan tombol ESC pada `nameField`.
+2. JavaFX menghasilkan `KeyEvent`.
+3. Controller menangani event melalui method `handleNameKey()`.
+4. Controller memanggil `resetForm()` untuk mengosongkan input dan memperbarui kondisi form.
+
+**Pembagian Lapisan MVC:**
+- **View:** Menyediakan komponen `nameField` sebagai tempat pengguna memasukkan nama.
+- **Controller:** Menangani `KeyEvent` melalui `handleNameKey()` dan menjalankan `resetForm()`.
+- **Model:** Tidak terlibat karena proses reset hanya mengubah kondisi input pada tampilan, bukan data karakter.
+
+Fitur ini membuat interaksi aplikasi lebih praktis dan menunjukkan penerapan event keyboard pada JavaFX.
+### H. Link Google Docs
+
+https://docs.google.com/document/d/1QQreYHwP6KDyfEjtgHVM9fNqre6bFP7ykYDI8GXS77A/edit?usp=sharing
