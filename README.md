@@ -37,11 +37,30 @@ Hasil pengujian menunjukkan aplikasi berhasil dijalankan dan fitur utama pengelo
 ### D. Screenshot Pengujian
 
 Screenshot yang akan dilampirkan:
-1. Name Counter aktif.![alt text](image-3.png)
-2. Card Hover.![alt text](image-2.png)
-3. Card Selection dan status karakter.![alt text](image-1.png)
-4. Role Filter dengan jumlah karakter yang sesuai.![alt text](image.png)
+1. Name Counter aktif.![alt text]
+(image-3.png)
+2. Card Hover.![alt text]
+(image-2.png)
+3. Card Selection dan status karakter.![alt text]
+(image-1.png)
+4. Role Filter dengan jumlah karakter yang sesuai.![alt text]
+(image.png)
 
 ### E. Kesimpulan
 
 Sprint #8 berhasil menambahkan interaksi pengguna pada aplikasi Character Manager menggunakan JavaFX Event Handling. Fitur pemilihan karakter, penghapusan, filter, dan validasi input telah diuji dan berjalan sesuai hasil yang diharapkan.
+ ### F. Handler Map
+
+| Komponen | Event | Handler | Fungsi |
+|---|---|---|---|
+| nameField | textProperty | ChangeListener | Memperbarui penghitung nama |
+| saveButton | ActionEvent | handleSave() | Menyimpan karakter |
+| Kartu karakter | MouseEntered | setOnMouseEntered() | Mengubah warna saat hover |
+| Kartu karakter | MouseClicked | setOnMouseClicked() | Memilih karakter |
+| Kartu karakter | Double Click | MouseEvent | Mengisi nama ke form |
+| Tombol Delete | ActionEvent | Handler Delete | Menghapus karakter terpilih |
+| nameField | KeyEvent ESCAPE | handleNameKey() | Mengosongkan form |
+| filterCombo | ActionEvent | handleFilter() | Menyaring karakter berdasarkan role |
+### G. Link Google Docs
+
+[Analisis JavaFX Event Handling – TP19](https://docs.google.com/document/d/1QQreYHwP6KDyfEjtgHVM9fNqre6bFP7ykYDI8GXS77A/edit?usp=sharing)
